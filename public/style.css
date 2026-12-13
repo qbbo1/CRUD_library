@@ -1,0 +1,60 @@
+body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f5f5f5;
+}
+
+header {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+}
+
+a {
+    color: #1d5fa8;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th,
+td {
+    padding: 8px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+.book-form label {
+    display: inline-block;
+    width: 130px;
+    margin-bottom: 12px;
+    vertical-align: top;
+}
+
+input,
+textarea,
+select {
+    width: 250px;
+    padding: 6px;
+    box-sizing: border-box;
+    font: inherit;
+}
+
+button {
+    padding: 6px 14px;
+    color: white;
+    background: #1d5fa8;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-delete {
+    background: #b83232;
+}

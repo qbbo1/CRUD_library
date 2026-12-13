@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Szczegóły książki</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <%- include("../partials/header") %>
+        <% const statusLabels = {
+            available: "dostępna",
+            borrowed: "wypożyczona"
+        };
+        %>
+        <main>
+            <h2>Tytuł: <%= book.title %></h2>
+            <h3>Autor: <%= book.author %></h3>
+            <p>Rok wydania: <%= book.releaseYear %></p>
+            <p>Opis: <%= book.description %></p>
+            <p>Status: <%= statusLabels[book.status] %></p>
+        </main>
+    </body>
+</html>

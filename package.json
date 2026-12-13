@@ -1,0 +1,16 @@
+{
+  "name": "crud_library",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "docker": "^1.0.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongodb": "^7.10.0"
+  }
+}

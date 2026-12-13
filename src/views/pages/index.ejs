@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteka</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <main>
+        <% const statusLabels ={
+            borrowed: "wypożyczona",
+            available: "dostępna"
+        }; %>
+        <% if(books.length == 0) { %>
+            <p>Brak książek do wyświetlenia</p>
+        <% } else { %>
+        <table>
+            <tr>
+                <th>Tytuł</th>
+                <th>Status</th>
+                <th>Edycja książki</th>
+                <th>Usuwanie książki</th>
+            </tr>
+            <% books.forEach(book => { %>
+                <tr>
+                    <td><a href="books/<%= book._id %>"><%= book.title %></a></td>
+                    <td><%= statusLabels[book.status] %></td>
+                    <td><a href="books/<%= book._id %>/edit">Edytuj</a></td>
+                    <td>
+                        <form action="books/<%= book._id %>/delete" method="post">
+                            <button type="submit" class="btn-delete">Usuń</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }); %>
+        </table>
+        <% } %>
+    </main>
+</body>
+</html>
