@@ -7,6 +7,18 @@ function collection() {
 function getAllBooks() {
     return collection().find().toArray();
 }
+function getAllBooks(status) {
+    const query = status ? { status } : {};
+    return collection().find(query).toArray();
+}
+function getAllBooks(status, search) {
+    const query = {};
+
+    if (status) query.status = status;
+    if (search) query.title = { $regex: search, $options: "i" };
+
+    return collection().find(query).toArray();
+}
 function getBookById(id) {
     return collection().findOne({ _id: new ObjectId(id) });
 }

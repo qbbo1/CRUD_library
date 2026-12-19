@@ -2,8 +2,12 @@ const { ObjectId } = require("mongodb");
 const libraryModel = require("../models/libraryModel");
 
 async function index(req, res) {
-    const books = await libraryModel.getAllBooks();
-    res.render("pages/index", { books });
+    const options = ["borrowed", "available"];
+    const filter = options.includes(req.query.filter) ? req.query.filter : "";
+    const search = req.query.search ? req.query.search.trim() : "";
+
+    const books = await libraryModel.getAllBooks(filter, search);
+    res.render("pages/index", { books, filter, search });
 }
 async function newBookForm(req, res) {
     res.render("pages/newBook");

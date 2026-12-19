@@ -13,6 +13,19 @@
             borrowed: "wypożyczona",
             available: "dostępna"
         }; %>
+        <form method="get" action="/">
+            <label for="search">Szukaj: </label>
+            <input type="text" name="search" id="search" value="<%= %>">
+
+            <label for="filter">Filtrowanie: </label>
+            <select name="filter" id="filter">
+                <option value="">brak</option>
+                <option value="borrowed" <%= filter === "borrowed" ? "selected" : "" %>>wypożyczone</option>
+                <option value="available" <%= filter === "available" ? "selected" : "" %>>dostępne</option>
+            </select>
+
+            <button type="submit">Szukaj</button>
+        </form>
         <% if(books.length == 0) { %>
             <p>Brak książek do wyświetlenia</p>
         <% } else { %>
